@@ -1,0 +1,568 @@
+{
+  "config": {
+    "n_failed": 2500,
+    "n_healthy": 600,
+    "seed": 7,
+    "sla_ms": 2600.0
+  },
+  "corpus": {
+    "n_spans_total": 37430,
+    "mean_spans_per_failed_trace": 11.852,
+    "mean_error_spans_per_failed_trace": 2.5564,
+    "pct_traces_with_no_error_span": 0.0,
+    "pct_culprit_span_has_error_status": 40.0,
+    "fault_mix": {
+      "exception": 500,
+      "bad_data": 500,
+      "latency": 500,
+      "retry_storm": 500,
+      "silent_degradation": 500
+    },
+    "culprit_name_mix": {
+      "db_query": 452,
+      "http_fetch": 449,
+      "vector_search": 430,
+      "rerank": 322,
+      "plan.llm": 289,
+      "embed_query": 198,
+      "parse_input": 130,
+      "generate.llm": 127,
+      "json_parse": 103
+    },
+    "median_root_duration_ms": 1925.3933864553264
+  },
+  "heuristics": {
+    "predecessor_of_error": {
+      "n": 2500,
+      "top1": 0.3492,
+      "top3": 0.5804,
+      "mrr": 0.5081765223665223,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.632,
+          "top3": 0.726,
+          "mrr": 0.712233694083694
+        },
+        "exception": {
+          "n": 500,
+          "top1": 0.122,
+          "top3": 0.484,
+          "mrr": 0.3744803751803752
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.992,
+          "top3": 1.0,
+          "mrr": 0.9956666666666667
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.68,
+          "mrr": 0.362123088023088
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.012,
+          "mrr": 0.09637878787878787
+        }
+      },
+      "top1_ci": [
+        0.33,
+        0.3688
+      ]
+    },
+    "innermost_error": {
+      "n": 2500,
+      "top1": 0.4512,
+      "top3": 0.6564,
+      "mrr": 0.5981521933621934,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.45,
+          "mrr": 0.2840190476190476
+        },
+        "exception": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.114,
+          "top3": 0.348,
+          "mrr": 0.31947525252525255
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.142,
+          "top3": 0.484,
+          "mrr": 0.38726666666666665
+        }
+      },
+      "top1_ci": [
+        0.4316,
+        0.4696
+      ]
+    },
+    "deepest_error": {
+      "n": 2500,
+      "top1": 0.4804,
+      "top3": 0.7104,
+      "mrr": 0.6208398701298701,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.77,
+          "mrr": 0.3421523809523809
+        },
+        "exception": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.154,
+          "top3": 0.29,
+          "mrr": 0.31851363636363633
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.248,
+          "top3": 0.492,
+          "mrr": 0.4435333333333333
+        }
+      },
+      "top1_ci": [
+        0.4608,
+        0.5
+      ]
+    },
+    "first_error": {
+      "n": 2500,
+      "top1": 0.2644,
+      "top3": 0.4504,
+      "mrr": 0.44055994227994233,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.138,
+          "mrr": 0.19877243867243868
+        },
+        "exception": {
+          "n": 500,
+          "top1": 0.322,
+          "top3": 1.0,
+          "mrr": 0.661
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.114,
+          "mrr": 0.19452727272727274
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.0,
+          "mrr": 0.1485
+        }
+      },
+      "top1_ci": [
+        0.2464,
+        0.2812
+      ]
+    },
+    "last_error": {
+      "n": 2500,
+      "top1": 0.4,
+      "top3": 0.6668,
+      "mrr": 0.5524378066378067,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.77,
+          "mrr": 0.33828571428571425
+        },
+        "exception": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.316,
+          "mrr": 0.22443665223665224
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.248,
+          "mrr": 0.19946666666666668
+        }
+      },
+      "top1_ci": [
+        0.3808,
+        0.4184
+      ]
+    },
+    "slowest_self_time": {
+      "n": 2500,
+      "top1": 0.2952,
+      "top3": 0.5824,
+      "mrr": 0.48903650793650794,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.12,
+          "top3": 0.504,
+          "mrr": 0.38952460317460313
+        },
+        "exception": {
+          "n": 500,
+          "top1": 0.322,
+          "top3": 0.786,
+          "mrr": 0.5497579365079365
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.996,
+          "top3": 1.0,
+          "mrr": 0.998
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 0.038,
+          "top3": 0.6,
+          "mrr": 0.3570857142857143
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.022,
+          "mrr": 0.15081428571428568
+        }
+      },
+      "top1_ci": [
+        0.2772,
+        0.3132
+      ]
+    },
+    "slowest_vs_baseline": {
+      "n": 2500,
+      "top1": 0.3508,
+      "top3": 0.5548,
+      "mrr": 0.5022742857142857,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.132,
+          "top3": 0.454,
+          "mrr": 0.36371457431457427
+        },
+        "exception": {
+          "n": 500,
+          "top1": 0.212,
+          "top3": 0.54,
+          "mrr": 0.44013354978354985
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.992,
+          "top3": 1.0,
+          "mrr": 0.9956666666666667
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 0.418,
+          "top3": 0.768,
+          "mrr": 0.6154778499278498
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.012,
+          "mrr": 0.09637878787878787
+        }
+      },
+      "top1_ci": [
+        0.3312,
+        0.3696
+      ]
+    },
+    "error_then_slow": {
+      "n": 2500,
+      "top1": 0.5984,
+      "top3": 0.6704,
+      "mrr": 0.6691924963924963,
+      "by_fault": {
+        "bad_data": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.34,
+          "mrr": 0.25391702741702743
+        },
+        "exception": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "latency": {
+          "n": 500,
+          "top1": 0.992,
+          "top3": 1.0,
+          "mrr": 0.9956666666666667
+        },
+        "retry_storm": {
+          "n": 500,
+          "top1": 1.0,
+          "top3": 1.0,
+          "mrr": 1.0
+        },
+        "silent_degradation": {
+          "n": 500,
+          "top1": 0.0,
+          "top3": 0.012,
+          "mrr": 0.09637878787878787
+        }
+      },
+      "top1_ci": [
+        0.5788,
+        0.6172
+      ]
+    }
+  },
+  "learned": {
+    "n": 2500,
+    "top1": 0.7416,
+    "top3": 0.9724,
+    "mrr": 0.8539438095238094,
+    "by_fault": {
+      "bad_data": {
+        "n": 500,
+        "top1": 0.396,
+        "top3": 0.978,
+        "mrr": 0.6790666666666666
+      },
+      "exception": {
+        "n": 500,
+        "top1": 0.926,
+        "top3": 0.996,
+        "mrr": 0.9603333333333333
+      },
+      "latency": {
+        "n": 500,
+        "top1": 0.974,
+        "top3": 1.0,
+        "mrr": 0.9866666666666667
+      },
+      "retry_storm": {
+        "n": 500,
+        "top1": 1.0,
+        "top3": 1.0,
+        "mrr": 1.0
+      },
+      "silent_degradation": {
+        "n": 500,
+        "top1": 0.412,
+        "top3": 0.888,
+        "mrr": 0.643652380952381
+      }
+    },
+    "top1_ci": [
+      0.7236,
+      0.7576
+    ],
+    "coefficients": {
+      "attempt_count": 3.3278354058490214,
+      "max_severity": 2.055553190317295,
+      "depth": 1.8393041108612507,
+      "self_share": 1.2211208767650643,
+      "rel_start": -1.1165990193504096,
+      "is_leaf": 0.8740253957996753,
+      "log_self_ratio": -0.5684867867249843,
+      "n_children": -0.558416355085867,
+      "n_events": 0.4538549409805791,
+      "is_predecessor_of_thrower": 0.445351206206707,
+      "is_error": -0.36228499945501946,
+      "log_dur_ratio": -0.2613080064392733,
+      "n_error_descendants": -0.22023081799661023,
+      "no_error_descendant": 0.07413005867034639,
+      "has_error_ancestor": 0.0
+    }
+  },
+  "learned_timing_only": {
+    "n": 2500,
+    "top1": 0.5968,
+    "top3": 0.8188,
+    "mrr": 0.7317585714285714,
+    "by_fault": {
+      "bad_data": {
+        "n": 500,
+        "top1": 0.19,
+        "top3": 0.594,
+        "mrr": 0.4484357142857143
+      },
+      "exception": {
+        "n": 500,
+        "top1": 0.484,
+        "top3": 0.72,
+        "mrr": 0.6421738095238095
+      },
+      "latency": {
+        "n": 500,
+        "top1": 0.998,
+        "top3": 1.0,
+        "mrr": 0.999
+      },
+      "retry_storm": {
+        "n": 500,
+        "top1": 1.0,
+        "top3": 1.0,
+        "mrr": 1.0
+      },
+      "silent_degradation": {
+        "n": 500,
+        "top1": 0.312,
+        "top3": 0.78,
+        "mrr": 0.5691833333333334
+      }
+    },
+    "top1_ci": [
+      0.5776,
+      0.6156
+    ],
+    "coefficients": {
+      "attempt_count": 3.801414742290075,
+      "depth": 1.357491657714817,
+      "is_leaf": 1.169973530351563,
+      "self_share": 0.9758840415056405,
+      "n_children": -0.8970537035464516,
+      "rel_start": -0.8486025685104913,
+      "log_self_ratio": -0.26828359441564825,
+      "log_dur_ratio": -0.12421787469874386
+    }
+  },
+  "learned_no_predecessor_feature": {
+    "n": 2500,
+    "top1": 0.6764,
+    "top3": 0.9708,
+    "mrr": 0.8192504761904762,
+    "by_fault": {
+      "bad_data": {
+        "n": 500,
+        "top1": 0.126,
+        "top3": 0.972,
+        "mrr": 0.5353999999999999
+      },
+      "exception": {
+        "n": 500,
+        "top1": 0.92,
+        "top3": 0.996,
+        "mrr": 0.957
+      },
+      "latency": {
+        "n": 500,
+        "top1": 0.944,
+        "top3": 1.0,
+        "mrr": 0.9713333333333334
+      },
+      "retry_storm": {
+        "n": 500,
+        "top1": 1.0,
+        "top3": 1.0,
+        "mrr": 1.0
+      },
+      "silent_degradation": {
+        "n": 500,
+        "top1": 0.392,
+        "top3": 0.886,
+        "mrr": 0.6325190476190476
+      }
+    },
+    "top1_ci": [
+      0.6572,
+      0.6944
+    ],
+    "coefficients": {
+      "attempt_count": 3.184426811798458,
+      "max_severity": 2.3953301328260466,
+      "depth": 1.706087112957869,
+      "rel_start": -1.1118993104315082,
+      "self_share": 1.0362840172163879,
+      "is_leaf": 0.9529446542913295,
+      "n_children": -0.6579875492556974,
+      "log_self_ratio": -0.4748710108644195,
+      "is_error": -0.4609438881121755,
+      "n_events": 0.4111296294183234,
+      "log_dur_ratio": -0.2981076784848778,
+      "no_error_descendant": -0.12014106554839561,
+      "n_error_descendants": -0.11498254050195514,
+      "has_error_ancestor": 0.0
+    }
+  },
+  "per_fault_culprit_has_error": {
+    "bad_data": {
+      "n": 500,
+      "pct_culprit_has_error": 0.0,
+      "pct_no_error_span_anywhere": 0.0
+    },
+    "exception": {
+      "n": 500,
+      "pct_culprit_has_error": 100.0,
+      "pct_no_error_span_anywhere": 0.0
+    },
+    "latency": {
+      "n": 500,
+      "pct_culprit_has_error": 0.0,
+      "pct_no_error_span_anywhere": 0.0
+    },
+    "retry_storm": {
+      "n": 500,
+      "pct_culprit_has_error": 100.0,
+      "pct_no_error_span_anywhere": 0.0
+    },
+    "silent_degradation": {
+      "n": 500,
+      "pct_culprit_has_error": 0.0,
+      "pct_no_error_span_anywhere": 0.0
+    }
+  }
+}

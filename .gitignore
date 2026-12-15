@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+data/
+*.jsonl
+*.png
+.vercel
+.DS_Store
